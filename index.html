@@ -1,0 +1,2912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Decision Trees - Part 1</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+
+body{
+    background:#f5f7fb;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* HERO */
+
+.hero{
+    background:linear-gradient(135deg,#0d6efd,#6610f2);
+    color:white;
+    padding:100px 0;
+}
+
+.hero h1{
+    font-size:4rem;
+    font-weight:700;
+}
+
+.section-title{
+    font-weight:700;
+    color:#0d6efd;
+    margin-bottom:20px;
+}
+
+/* CARDS */
+
+.custom-card{
+    border:none;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.custom-card:hover{
+    transform:translateY(-5px);
+}
+
+.icon-box{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:#eaf2ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+    font-size:35px;
+    color:#0d6efd;
+}
+
+.feature-card{
+    padding:25px;
+    text-align:center;
+}
+
+/* DATASET */
+
+.dataset-card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+/* FLOW */
+
+.flow-box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    font-weight:600;
+}
+
+.arrow{
+    font-size:40px;
+    color:#0d6efd;
+}
+
+/* STEP */
+
+.step{
+    background:white;
+    border-left:5px solid #0d6efd;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,.05);
+}
+
+.footer{
+    background:#0d6efd;
+    color:white;
+    padding:40px;
+    margin-top:80px;
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- HERO -->
+
+<section class="hero text-center">
+
+<div class="container">
+
+<h1>🌳 Decision Trees</h1>
+
+<h3 class="mt-3">
+Machine Learning for Beginners
+</h3>
+
+<p class="lead mt-4">
+Learn how computers make decisions just like humans.
+</p>
+
+</div>
+
+</section>
+
+<!-- WHAT IS TREE -->
+
+<section class="container my-5">
+
+<div class="card custom-card">
+
+<div class="card-body p-5">
+
+<h2 class="section-title">
+🌲 What is a Tree?
+</h2>
+
+<p>
+
+In nature, a tree starts from a root, grows into branches,
+and ends with leaves.
+
+A Decision Tree follows the same concept.
+
+</p>
+
+<div class="alert alert-primary">
+
+Real Tree ➜ Root ➜ Branches ➜ Leaves
+
+<br>
+
+Decision Tree ➜ Question ➜ Answers ➜ Prediction
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DECISION TREE -->
+
+<section class="container my-5">
+
+<div class="card custom-card">
+
+<div class="card-body p-5">
+
+<h2 class="section-title">
+
+<i class="bi bi-diagram-3-fill"></i>
+
+What is a Decision Tree?
+
+</h2>
+
+<p>
+
+A Decision Tree is a Supervised Machine Learning Algorithm
+used for Classification and Regression tasks.
+
+It learns patterns by asking questions and making decisions.
+
+</p>
+
+<div class="alert alert-success">
+
+Decision Tree = Questions + Answers + Decisions
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TYPES -->
+
+<section class="container my-5">
+
+<h2 class="section-title text-center">
+
+Types of Decision Trees
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-6">
+
+<div class="custom-card feature-card">
+
+<div class="icon-box">
+
+<i class="bi bi-check-circle-fill"></i>
+
+</div>
+
+<h4 class="mt-3">
+
+Classification Tree
+
+</h4>
+
+<ul class="text-start">
+
+<li>Pass / Fail</li>
+
+<li>Spam / Not Spam</li>
+
+<li>Disease / No Disease</li>
+
+<li>Buy / Don't Buy</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="custom-card feature-card">
+
+<div class="icon-box">
+
+<i class="bi bi-graph-up-arrow"></i>
+
+</div>
+
+<h4 class="mt-3">
+
+Regression Tree
+
+</h4>
+
+<ul class="text-start">
+
+<li>Salary Prediction</li>
+
+<li>House Price Prediction</li>
+
+<li>Stock Price Prediction</li>
+
+<li>Temperature Prediction</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DATASET -->
+
+<section class="container my-5">
+
+<div class="dataset-card">
+
+<h2 class="section-title">
+
+🍕 Indian Pizza Dataset
+
+</h2>
+
+<p>
+
+Goal: Predict whether a student will order pizza.
+
+</p>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-primary">
+
+<tr>
+
+<th>Weather</th>
+<th>Pocket Money</th>
+<th>Friend Available</th>
+<th>Order Pizza</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>Hot</td>
+<td>500</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+
+<tr>
+<td>Hot</td>
+<td>400</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+
+<tr>
+<td>Cold</td>
+<td>100</td>
+<td>No</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>Rainy</td>
+<td>200</td>
+<td>No</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>Rainy</td>
+<td>500</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+
+<tr>
+<td>Hot</td>
+<td>600</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="container my-5">
+
+<h2 class="section-title">
+
+Input Features & Target
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+<div class="flow-box">
+🌤 Weather
+<br>
+Input Feature
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="flow-box">
+💰 Pocket Money
+<br>
+Input Feature
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="flow-box">
+👬 Friend Available
+<br>
+Input Feature
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="flow-box bg-danger text-white">
+🍕 Order Pizza
+<br>
+Target
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- DECISION FLOW -->
+
+<section class="container my-5">
+
+<h2 class="section-title text-center">
+
+🌳 How a Decision Tree Thinks
+
+</h2>
+
+<div class="text-center">
+
+<div class="flow-box d-inline-block">
+
+Dataset
+
+</div>
+
+<div class="arrow">↓</div>
+
+<div class="flow-box d-inline-block">
+
+Weather ?
+
+</div>
+
+</div>
+
+<div class="row text-center mt-4">
+
+<div class="col-md-4">
+
+<div class="flow-box">
+
+☀️ HOT
+
+<hr>
+
+🍕 Order Pizza
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="flow-box">
+
+❄️ COLD
+
+<hr>
+
+❌ Don't Order
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="flow-box">
+
+🌧️ RAINY
+
+<hr>
+
+💰 Money > 300 ?
+
+</div>
+
+</div>
+
+</div>
+
+<div class="row mt-4">
+
+<div class="offset-md-8 col-md-4">
+
+<div class="row">
+
+<div class="col-6">
+
+<div class="flow-box bg-success text-white">
+
+YES
+
+<hr>
+
+🍕
+
+</div>
+
+</div>
+
+<div class="col-6">
+
+<div class="flow-box bg-danger text-white">
+
+NO
+
+<hr>
+
+❌
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- HOW LEARNING HAPPENS -->
+
+<section class="container my-5">
+
+<h2 class="section-title">
+
+🚀 How Decision Trees Learn
+
+</h2>
+
+<div class="step">
+
+<b>Step 1:</b> Load Dataset
+
+</div>
+
+<div class="step">
+
+<b>Step 2:</b> Identify Features and Target
+
+</div>
+
+<div class="step">
+
+<b>Step 3:</b> Study Every Feature
+
+</div>
+
+<div class="step">
+
+<b>Step 4:</b> Choose Best Feature
+
+</div>
+
+<div class="step">
+
+<b>Step 5:</b> Create Branches
+
+</div>
+
+<div class="step">
+
+<b>Step 6:</b> Ask More Questions if Needed
+
+</div>
+
+<div class="step">
+
+<b>Step 7:</b> Make Final Prediction
+
+</div>
+
+</section>
+
+<!-- SUMMARY -->
+
+<section class="container my-5">
+
+<div class="card custom-card">
+
+<div class="card-body p-5">
+
+<h2 class="section-title">
+
+📝 Summary
+
+</h2>
+
+<ul>
+
+<li>Decision Trees mimic human decision making.</li>
+
+<li>Classification Trees predict categories.</li>
+
+<li>Regression Trees predict numbers.</li>
+
+<li>Features are inputs.</li>
+
+<li>Target is the output.</li>
+
+<li>Decision Trees ask questions before predicting.</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<footer class="footer text-center">
+
+<h3>Part 1 Completed ✅</h3>
+
+<p>
+Next: Root Nodes, Internal Nodes, Branches,
+Leaf Nodes, Pure Nodes and Impure Nodes
+</p>
+
+</footer>
+<!-- ===================================== -->
+<!-- PART 2 START -->
+<!-- ===================================== -->
+
+<section class="container my-5">
+
+<div class="text-center mb-5">
+
+<span class="badge bg-primary fs-6 px-4 py-2">
+PART 2
+</span>
+
+<h1 class="display-4 fw-bold text-primary mt-3">
+🌳 Decision Tree Terminology & Structure
+</h1>
+
+<p class="lead text-muted">
+Understanding Root Nodes, Internal Nodes, Branches,
+Leaf Nodes, Pure Nodes and Impure Nodes
+</p>
+
+</div>
+
+</section>
+
+
+<!-- WHY TREE -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary mb-4">
+🤔 Why Does a Decision Tree Ask Questions?
+</h2>
+
+<p class="fs-5">
+
+Imagine you want to decide whether to play cricket.
+
+You don't randomly decide.
+
+You first ask questions.
+
+</p>
+
+<div class="alert alert-primary">
+
+🌧 Is it raining?
+
+<br>
+
+✔ NO → Play Cricket
+
+<br>
+
+❌ YES → Stay Home
+
+</div>
+
+<p>
+
+Decision Trees work exactly the same way.
+
+They continuously ask questions until a final decision is reached.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TERMINOLOGY -->
+
+<section class="container my-5">
+
+<div class="text-center mb-5">
+
+<h2 class="fw-bold text-primary">
+📚 Decision Tree Terminology
+</h2>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="card shadow border-0 h-100">
+
+<div class="card-body text-center">
+
+<h1>🌱</h1>
+
+<h4>Root Node</h4>
+
+<p>
+Starting point of the tree
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow border-0 h-100">
+
+<div class="card-body text-center">
+
+<h1>🌿</h1>
+
+<h4>Internal Node</h4>
+
+<p>
+Decision-making question
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow border-0 h-100">
+
+<div class="card-body text-center">
+
+<h1>🔀</h1>
+
+<h4>Branch</h4>
+
+<p>
+Path between nodes
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow border-0 h-100">
+
+<div class="card-body text-center">
+
+<h1>🍁</h1>
+
+<h4>Leaf Node</h4>
+
+<p>
+Final Prediction
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- VISUAL TREE -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-center text-primary mb-5">
+
+🌳 Visual Tree Structure
+
+</h2>
+
+<div class="text-center">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/CART_tree_titanic_survivors.png/800px-CART_tree_titanic_survivors.png"
+class="img-fluid rounded shadow">
+
+</div>
+
+<div class="alert alert-info mt-4">
+
+This is a real Decision Tree generated by a Machine Learning algorithm.
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ROOT NODE -->
+
+<section class="container my-5">
+
+<div class="card shadow border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-success">
+🌱 Root Node
+</h2>
+
+<p>
+
+The Root Node is the first question asked by the Decision Tree.
+
+It is the top-most node of the tree.
+
+Every Decision Tree contains only one Root Node.
+
+</p>
+
+<div class="alert alert-success">
+
+Example:
+
+<br><br>
+
+Weather = Hot ?
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- INTERNAL NODE -->
+
+<section class="container my-5">
+
+<div class="card shadow border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-warning">
+🌿 Internal Node
+</h2>
+
+<p>
+
+Internal Nodes are additional questions asked after the Root Node.
+
+They help separate mixed data.
+
+</p>
+
+<div class="alert alert-warning">
+
+Example:
+
+<br><br>
+
+Pocket Money > ₹300 ?
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- BRANCH -->
+
+<section class="container my-5">
+
+<div class="card shadow border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-info">
+🔀 Branch
+</h2>
+
+<p>
+
+Branches connect nodes together.
+
+They represent answers to questions.
+
+</p>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Question</th>
+<th>Branches</th>
+</tr>
+
+<tr>
+<td>Weather Hot?</td>
+<td>Yes / No</td>
+</tr>
+
+<tr>
+<td>Money > 300?</td>
+<td>Yes / No</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- LEAF NODE -->
+
+<section class="container my-5">
+
+<div class="card shadow border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-danger">
+🍁 Leaf Node
+</h2>
+
+<p>
+
+Leaf Nodes contain final predictions.
+
+No further questions are asked.
+
+</p>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<div class="alert alert-success">
+
+🍕 Order Pizza
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="alert alert-danger">
+
+❌ Don't Order
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PURE NODE -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-success">
+✅ Pure Node
+</h2>
+
+<p>
+
+A Pure Node contains only one class.
+
+</p>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<div class="alert alert-success text-center">
+
+YES<br>
+YES<br>
+YES<br>
+YES<br>
+YES
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="alert alert-danger text-center">
+
+NO<br>
+NO<br>
+NO<br>
+NO<br>
+NO
+
+</div>
+
+</div>
+
+</div>
+
+<div class="alert alert-success">
+
+Impurity = 0
+
+<br>
+
+Perfect Node
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- IMPURE NODE -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-warning">
+⚠️ Impure Node
+</h2>
+
+<p>
+
+Impure Nodes contain multiple classes.
+
+</p>
+
+<div class="alert alert-warning text-center">
+
+YES<br>
+YES<br>
+NO<br>
+YES<br>
+NO
+
+</div>
+
+<div class="alert alert-warning">
+
+Mixed Data
+
+<br>
+
+Decision Tree will try to split this node.
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PURE VS IMPURE -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary">
+⚖️ Pure Node vs Impure Node
+</h2>
+
+<table class="table table-bordered table-striped">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Pure Node</th>
+<th>Impure Node</th>
+
+</tr>
+
+</thead>
+
+<tr>
+
+<td>Only One Class</td>
+<td>Multiple Classes</td>
+
+</tr>
+
+<tr>
+
+<td>Easy Prediction</td>
+<td>Difficult Prediction</td>
+
+</tr>
+
+<tr>
+
+<td>Impurity = 0</td>
+<td>Impurity > 0</td>
+
+</tr>
+
+<tr>
+
+<td>Preferred</td>
+<td>Not Preferred</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- EXAMPLE DATASET -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary">
+🏏 Cricket Match Dataset
+</h2>
+
+<p>
+
+Goal: Predict whether a cricket match will be played.
+
+</p>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-primary">
+
+<tr>
+
+<th>Weather</th>
+<th>Ground Wet</th>
+<th>Play Match</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>Sunny</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+
+<tr>
+<td>Sunny</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+
+<tr>
+<td>Rainy</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>Rainy</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>Cloudy</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TREE BUILDING -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary">
+🚀 How a Tree is Built
+</h2>
+
+<div class="row g-4 mt-3">
+
+<div class="col-md-2">
+
+<div class="alert alert-primary text-center">
+
+Step 1<br>
+Load Data
+
+</div>
+
+</div>
+
+<div class="col-md-2">
+
+<div class="alert alert-success text-center">
+
+Step 2<br>
+Ask Question
+
+</div>
+
+</div>
+
+<div class="col-md-2">
+
+<div class="alert alert-warning text-center">
+
+Step 3<br>
+Split Data
+
+</div>
+
+</div>
+
+<div class="col-md-2">
+
+<div class="alert alert-info text-center">
+
+Step 4<br>
+Check Purity
+
+</div>
+
+</div>
+
+<div class="col-md-2">
+
+<div class="alert alert-danger text-center">
+
+Step 5<br>
+Split Again
+
+</div>
+
+</div>
+
+<div class="col-md-2">
+
+<div class="alert alert-dark text-center">
+
+Step 6<br>
+Leaf Node
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SUMMARY -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary">
+📝 Part 2 Summary
+</h2>
+
+<ul>
+
+<li>Root Node is the first question asked.</li>
+
+<li>Internal Nodes are additional questions.</li>
+
+<li>Branches connect nodes.</li>
+
+<li>Leaf Nodes contain final predictions.</li>
+
+<li>Pure Nodes contain only one class.</li>
+
+<li>Impure Nodes contain mixed classes.</li>
+
+<li>Decision Trees split data to reduce impurity.</li>
+
+</ul>
+
+<div class="alert alert-primary mt-4">
+
+👉 Next: Part 3 – Gini Impurity, Entropy and Information Gain
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- PART 2 END -->
+<!-- ===================================== -->
+<!-- ===================================== -->
+<!-- PART 3A START -->
+<!-- ===================================== -->
+
+<section class="container my-5">
+
+<div class="text-center mb-5">
+
+<span class="badge bg-danger px-4 py-2 fs-6">
+PART 3A
+</span>
+
+<h1 class="display-4 fw-bold text-primary mt-3">
+
+🧮 Why Splitting Happens?
+
+</h1>
+
+<p class="lead">
+
+Understanding how a Decision Tree chooses the first question
+
+before learning Gini Impurity.
+
+</p>
+
+</div>
+
+</section>
+
+
+<!-- INTRO -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary">
+
+🎯 Our Goal
+
+</h2>
+
+<p>
+
+We want to predict:
+
+</p>
+
+<div class="alert alert-success text-center fs-4">
+
+🍕 Will a Student Order Pizza?
+
+</div>
+
+<p>
+
+To answer this question, we have collected data.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DATASET -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary">
+
+📊 Pizza Ordering Dataset
+
+</h2>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Weather</th>
+<th>Pocket Money</th>
+<th>Friend Available</th>
+<th>Order Pizza</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>Hot</td>
+<td>500</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+
+<tr>
+<td>Hot</td>
+<td>400</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+
+<tr>
+<td>Cold</td>
+<td>100</td>
+<td>No</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>Rainy</td>
+<td>200</td>
+<td>No</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td>Rainy</td>
+<td>500</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+
+<tr>
+<td>Hot</td>
+<td>600</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ALL DATA TOGETHER -->
+
+<section class="container my-5">
+
+<div class="card shadow border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-danger">
+
+😵 Step 1 : All Data is Mixed Together
+
+</h2>
+
+<p>
+
+Initially, the Decision Tree has not asked any questions.
+
+All records are inside a single node.
+
+</p>
+
+<div class="alert alert-warning text-center fs-5">
+
+YES
+
+<br>YES
+
+<br>NO
+
+<br>NO
+
+<br>YES
+
+<br>YES
+
+</div>
+
+<p>
+
+Some students ordered pizza.
+
+Some students did not order pizza.
+
+</p>
+
+<div class="alert alert-danger">
+
+The tree is confused.
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- IMAGE PLACEHOLDER -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body text-center p-5">
+
+<h2 class="text-primary">
+
+🌳 Initial Tree
+
+</h2>
+
+<img src="INITIAL_TREE_IMAGE.png"
+class="img-fluid rounded shadow">
+
+<p class="mt-4">
+
+Currently all records are inside one node.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PURE VS IMPURE -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary">
+
+⚖️ Pure Node vs Impure Node
+
+</h2>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<div class="alert alert-success">
+
+<h4>Pure Node</h4>
+
+YES
+
+<br>YES
+
+<br>YES
+
+<br>YES
+
+</div>
+
+<p>
+
+No confusion.
+
+All records belong to one class.
+
+</p>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="alert alert-warning">
+
+<h4>Impure Node</h4>
+
+YES
+
+<br>YES
+
+<br>NO
+
+<br>YES
+
+<br>NO
+
+</div>
+
+<p>
+
+Mixed classes.
+
+The tree is confused.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- WHY SPLIT -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-success">
+
+✂️ Step 2 : Why Does Splitting Happen?
+
+</h2>
+
+<p>
+
+Decision Trees hate confusion.
+
+</p>
+
+<p>
+
+The goal of the tree is:
+
+</p>
+
+<div class="alert alert-success text-center fs-4">
+
+Convert Impure Nodes
+
+➡
+
+Into Pure Nodes
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TEST FEATURES -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary">
+
+🧐 Step 3 : Which Question Should Be Asked First?
+
+</h2>
+
+<p>
+
+The tree can choose any feature.
+
+</p>
+
+<div class="row text-center">
+
+<div class="col-md-4">
+
+<div class="alert alert-primary">
+
+🌤 Weather ?
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="alert alert-info">
+
+💰 Pocket Money ?
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="alert alert-warning">
+
+👬 Friend Available ?
+
+</div>
+
+</div>
+
+</div>
+
+<p class="mt-4">
+
+But which one is best?
+
+</p>
+
+<p>
+
+The tree tests each feature one by one.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- WEATHER -->
+
+<section class="container my-5">
+
+<div class="card shadow border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary">
+
+🌤 Step 4 : Testing Weather
+
+</h2>
+
+<p>
+
+The tree creates a temporary split.
+
+</p>
+
+<img src="WEATHER_SPLIT_IMAGE.png"
+class="img-fluid rounded shadow my-4">
+
+<table class="table table-bordered">
+
+<thead class="table-primary">
+
+<tr>
+
+<th>Weather</th>
+<th>Pizza Result</th>
+
+</tr>
+
+</thead>
+
+<tr>
+
+<td>Hot</td>
+
+<td>
+
+YES
+
+<br>YES
+
+<br>YES
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Cold</td>
+
+<td>
+
+NO
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Rainy</td>
+
+<td>
+
+YES
+
+<br>NO
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ANALYSIS -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-success">
+
+🔍 Step 5 : Analyze the Split
+
+</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="alert alert-success">
+
+HOT
+
+<br><br>
+
+YES
+
+<br>YES
+
+<br>YES
+
+</div>
+
+<p>
+
+Pure Node ✅
+
+</p>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="alert alert-success">
+
+COLD
+
+<br><br>
+
+NO
+
+</div>
+
+<p>
+
+Pure Node ✅
+
+</p>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="alert alert-warning">
+
+RAINY
+
+<br><br>
+
+YES
+
+<br>NO
+
+</div>
+
+<p>
+
+Impure Node ❌
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- UNDERSTANDING -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-danger">
+
+🤯 How Good Is This Split?
+
+</h2>
+
+<p>
+
+Weather created:
+
+</p>
+
+<ul>
+
+<li>2 Pure Nodes</li>
+
+<li>1 Impure Node</li>
+
+</ul>
+
+<p>
+
+This seems good.
+
+But can another feature do even better?
+
+</p>
+
+<p>
+
+The tree now tests Pocket Money.
+
+Then Friend Available.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- GINI INTRO -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary">
+
+📏 We Need a Score
+
+</h2>
+
+<p>
+
+The tree needs a numerical score to compare features.
+
+</p>
+
+<div class="alert alert-info text-center">
+
+Feature A → Good Split
+
+<br>
+
+Feature B → Better Split
+
+<br>
+
+Feature C → Best Split
+
+</div>
+
+<p>
+
+How do we measure this?
+
+</p>
+
+<div class="alert alert-danger text-center fs-4">
+
+Gini Impurity
+
+</div>
+
+<p>
+
+In Part 3B, we will learn exactly how Gini is calculated.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SUMMARY -->
+
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary">
+
+📝 Part 3A Summary
+
+</h2>
+
+<ul>
+
+<li>All records start inside one node.</li>
+
+<li>Mixed data creates confusion.</li>
+
+<li>Mixed nodes are called Impure Nodes.</li>
+
+<li>Decision Trees try to create Pure Nodes.</li>
+
+<li>The tree tests every feature.</li>
+
+<li>Each feature creates a temporary split.</li>
+
+<li>The tree evaluates every split.</li>
+
+<li>To compare splits, the tree uses Gini Impurity.</li>
+
+</ul>
+
+<div class="alert alert-danger mt-4">
+
+👉 Next: Part 3B – Gini Impurity Formula, Step-by-Step Calculations & Weighted Gini
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- PART 3A END -->
+<!-- ===================================== -->
+<!-- ===================================== -->
+<!-- PART 3B START -->
+<!-- ===================================== -->
+
+<section class="container my-5">
+
+<div class="text-center">
+
+<span class="badge bg-danger px-4 py-2 fs-6">
+
+PART 3B
+
+</span>
+
+<h1 class="display-4 fw-bold text-primary mt-3">
+
+🧮 Gini Impurity & Choosing the Best Split
+
+</h1>
+
+<p class="lead">
+
+How does a Decision Tree compare features and choose the Root Node?
+
+</p>
+
+</div>
+
+</section>
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary">
+
+🎯 Step 1 : We Need a Score
+
+</h2>
+
+<p>
+
+In Part 3A, we tested Weather.
+
+The split looked good.
+
+</p>
+
+<img src="YOUR_WEATHER_SPLIT_IMAGE"
+class="img-fluid rounded shadow my-4">
+
+<p>
+
+But how can we prove it is good?
+
+</p>
+
+<div class="alert alert-primary">
+
+Decision Trees need a score.
+
+</div>
+
+<p>
+
+This score is called:
+
+</p>
+
+<div class="alert alert-danger text-center fs-3">
+
+Gini Impurity
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-success">
+
+🤔 What Does Gini Measure?
+
+</h2>
+
+<p>
+
+Gini measures confusion.
+
+</p>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<div class="alert alert-success">
+
+YES
+
+<br>YES
+
+<br>YES
+
+<br>YES
+
+</div>
+
+<p>
+
+No confusion.
+
+Pure Node.
+
+</p>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="alert alert-warning">
+
+YES
+
+<br>YES
+
+<br>NO
+
+<br>NO
+
+</div>
+
+<p>
+
+Confusing.
+
+Impure Node.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="alert alert-info">
+
+More confusion → Higher Gini
+
+<br>
+
+Less confusion → Lower Gini
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body text-center p-5">
+
+<h2 class="text-danger">
+
+📐 Gini Formula
+
+</h2>
+
+<h1 class="display-5">
+
+Gini = 1 − P(Yes)² − P(No)²
+
+</h1>
+
+<hr>
+
+<p>
+
+P(Yes)
+
+=
+
+Probability of YES
+
+</p>
+
+<p>
+
+P(No)
+
+=
+
+Probability of NO
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+<section class="container my-5">
+
+<div class="card shadow border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary">
+
+🧪 Example 1 : Pure Node
+
+</h2>
+
+<div class="alert alert-success text-center">
+
+YES
+
+<br>YES
+
+<br>YES
+
+<br>YES
+
+</div>
+
+<p>
+
+Total Records = 4
+
+</p>
+
+<p>
+
+P(Yes)=4/4=1
+
+</p>
+
+<p>
+
+P(No)=0/4=0
+
+</p>
+
+<hr>
+
+<pre>
+
+Gini
+
+= 1 - (1)² - (0)²
+
+= 1 - 1 - 0
+
+= 0
+
+</pre>
+
+<div class="alert alert-success">
+
+Gini = 0
+
+<br>
+
+Perfect Node
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="container my-5">
+
+<div class="card shadow border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-warning">
+
+🧪 Example 2 : Impure Node
+
+</h2>
+
+<div class="alert alert-warning text-center">
+
+YES
+
+<br>NO
+
+</div>
+
+<p>
+
+P(Yes)=1/2=0.5
+
+</p>
+
+<p>
+
+P(No)=1/2=0.5
+
+</p>
+
+<hr>
+
+<pre>
+
+Gini
+
+= 1 - (0.5)² - (0.5)²
+
+= 1 - 0.25 - 0.25
+
+= 0.5
+
+</pre>
+
+<div class="alert alert-danger">
+
+Gini = 0.5
+
+<br>
+
+Very Mixed Node
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary">
+
+🌤 Step 6 : Calculate Weather Split
+
+</h2>
+
+<img src="YOUR_WEATHER_TREE_IMAGE"
+class="img-fluid rounded shadow my-4">
+
+</div>
+
+</div>
+
+</section>
+<section class="container my-4">
+
+<div class="card border-success">
+
+<div class="card-body">
+
+<h4 class="text-success">
+
+HOT Node
+
+</h4>
+
+<div class="alert alert-success">
+
+YES
+
+<br>YES
+
+<br>YES
+
+</div>
+
+<pre>
+
+P(Yes)=1
+
+P(No)=0
+
+Gini
+
+=1-(1²)-(0²)
+
+=0
+
+</pre>
+
+</div>
+
+</div>
+
+</section>
+<section class="container my-4">
+
+<div class="card border-success">
+
+<div class="card-body">
+
+<h4 class="text-success">
+
+COLD Node
+
+</h4>
+
+<div class="alert alert-success">
+
+NO
+
+</div>
+
+<pre>
+
+P(Yes)=0
+
+P(No)=1
+
+Gini
+
+=0
+
+</pre>
+
+</div>
+
+</div>
+
+</section>
+<section class="container my-4">
+
+<div class="card border-warning">
+
+<div class="card-body">
+
+<h4 class="text-warning">
+
+RAINY Node
+
+</h4>
+
+<div class="alert alert-warning">
+
+YES
+
+<br>NO
+
+</div>
+
+<pre>
+
+P(Yes)=0.5
+
+P(No)=0.5
+
+Gini
+
+=1-(0.5²)-(0.5²)
+
+=0.5
+
+</pre>
+
+</div>
+
+</div>
+
+</section>
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-danger">
+
+⚖️ Weighted Gini
+
+</h2>
+
+<p>
+
+Not every node contains the same number of records.
+
+</p>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Node</th>
+
+<th>Records</th>
+
+<th>Gini</th>
+
+</tr>
+
+<tr>
+
+<td>Hot</td>
+
+<td>3</td>
+
+<td>0</td>
+
+</tr>
+
+<tr>
+
+<td>Cold</td>
+
+<td>1</td>
+
+<td>0</td>
+
+</tr>
+
+<tr>
+
+<td>Rainy</td>
+
+<td>2</td>
+
+<td>0.5</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary">
+
+🧮 Final Weather Gini
+
+</h2>
+
+<pre>
+
+Weighted Gini
+
+=
+
+(3/6 × 0)
+
++
+
+(1/6 × 0)
+
++
+
+(2/6 × 0.5)
+
+=
+
+0.167
+
+</pre>
+
+<div class="alert alert-success">
+
+Weather Gini = 0.167
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary">
+
+🏆 Comparing Features
+
+</h2>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Feature</th>
+
+<th>Weighted Gini</th>
+
+</tr>
+
+</thead>
+
+<tr>
+
+<td>Weather</td>
+
+<td>0.167</td>
+
+</tr>
+
+<tr>
+
+<td>Pocket Money</td>
+
+<td>0.25</td>
+
+</tr>
+
+<tr>
+
+<td>Friend Available</td>
+
+<td>0.33</td>
+
+</tr>
+
+</table>
+
+<div class="alert alert-success fs-5">
+
+Lowest Gini Wins
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body text-center p-5">
+
+<h2 class="text-success">
+
+🌳 Root Node Selection
+
+</h2>
+
+<img src="YOUR_FINAL_ROOT_NODE_IMAGE.png"
+class="img-fluid rounded shadow my-4">
+
+<div class="alert alert-success fs-4">
+
+Weather becomes the Root Node
+
+because it has the Lowest Gini.
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="container my-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="text-primary">
+
+📝 Part 3B Summary
+
+</h2>
+
+<ul>
+
+<li>Gini measures confusion.</li>
+
+<li>Pure nodes have Gini = 0.</li>
+
+<li>Mixed nodes have higher Gini.</li>
+
+<li>Each split creates multiple nodes.</li>
+
+<li>Each node gets its own Gini.</li>
+
+<li>Weighted Gini combines all node scores.</li>
+
+<li>The feature with the lowest Weighted Gini wins.</li>
+
+<li>The winning feature becomes the Root Node.</li>
+
+</ul>
+
+<div class="alert alert-danger mt-4">
+
+👉 Next Part 4: Entropy & Information Gain
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- PART 3B END -->
+<!-- ===================================== -->
+</body>
+</html>
